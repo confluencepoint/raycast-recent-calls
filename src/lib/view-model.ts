@@ -1,7 +1,7 @@
 import { formatDuration, labelName } from "./format";
 import { groupConsecutive, isMissed, type CallGroup, type RecentCall } from "./grouping";
 import { dialNumber, findContact, type ContactIndex } from "./phone";
-import { strings, type Lang } from "./strings";
+import { STRINGS } from "./strings";
 
 export type Direction = "outgoing" | "incoming" | "missed";
 
@@ -36,8 +36,8 @@ function directionOf(call: RecentCall): Direction {
   return isMissed(call) ? "missed" : "incoming";
 }
 
-function buildItem(group: CallGroup, contacts: ContactIndex, internationalAddresses: string[], lang: Lang): CallItem {
-  const text = strings(lang);
+function buildItem(group: CallGroup, contacts: ContactIndex, internationalAddresses: string[]): CallItem {
+  const text = STRINGS;
   const latest = group.calls[0];
   const oldest = group.calls[group.calls.length - 1];
   const contact = findContact(contacts, latest.address);
@@ -45,7 +45,7 @@ function buildItem(group: CallGroup, contacts: ContactIndex, internationalAddres
   const number = dialNumber(latest.address, internationalAddresses);
 
   const subtitleParts: string[] = [];
-  const label = labelName(contact?.label, lang);
+  const label = labelName(contact?.label);
   if (label) subtitleParts.push(label);
   if (group.calls.length > 1) subtitleParts.push(`${group.calls.length}×`);
 
@@ -68,7 +68,7 @@ function buildItem(group: CallGroup, contacts: ContactIndex, internationalAddres
 }
 
 /** `calls` is sorted newest first. */
-export function buildItems(calls: RecentCall[], contacts: ContactIndex, lang: Lang, limit = MAX_ITEMS): CallItem[] {
+export function buildItems(calls: RecentCall[], contacts: ContactIndex, limit = MAX_ITEMS): CallItem[] {
   const internationalAddresses = calls.map((call) => call.address).filter((address) => address.startsWith("+"));
-  return groupConsecutive(calls, limit).map((group) => buildItem(group, contacts, internationalAddresses, lang));
+  return groupConsecutive(calls, limit).map((group) => buildItem(group, contacts, internationalAddresses));
 }

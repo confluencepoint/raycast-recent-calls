@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { formatCallDate, formatDuration, labelName } from "../src/lib/format";
-import { detectLanguage } from "../src/lib/strings";
+import { detectLocale } from "../src/lib/strings";
 
 describe("formatDuration", () => {
   it("formats minutes and seconds", () => {
@@ -39,33 +39,31 @@ describe("formatCallDate", () => {
 });
 
 describe("labelName", () => {
-  it("translates the built-in labels", () => {
-    expect(labelName("_$!<Mobile>!$_", "de")).toBe("Mobil");
-    expect(labelName("_$!<Home>!$_", "de")).toBe("Privat");
-    expect(labelName("_$!<Work>!$_", "de")).toBe("Arbeit");
-    expect(labelName("_$!<Work>!$_", "en")).toBe("Work");
-    expect(labelName("iPhone", "de")).toBe("iPhone");
+  it("names the built-in labels", () => {
+    expect(labelName("_$!<Mobile>!$_")).toBe("Mobile");
+    expect(labelName("_$!<Home>!$_")).toBe("Home");
+    expect(labelName("_$!<HomeFAX>!$_")).toBe("Home Fax");
+    expect(labelName("iPhone")).toBe("iPhone");
   });
 
   it("keeps a custom label and strips an unknown built-in label", () => {
-    expect(labelName("Festnetz Büro", "de")).toBe("Festnetz Büro");
-    expect(labelName("_$!<Radio>!$_", "de")).toBe("Radio");
+    expect(labelName("Festnetz Büro")).toBe("Festnetz Büro");
+    expect(labelName("_$!<Radio>!$_")).toBe("Radio");
   });
 
   it("returns nothing for an empty label", () => {
-    expect(labelName(null, "de")).toBeUndefined();
-    expect(labelName("", "de")).toBeUndefined();
+    expect(labelName(null)).toBeUndefined();
+    expect(labelName("")).toBeUndefined();
   });
 });
 
-describe("detectLanguage", () => {
+describe("detectLocale", () => {
   it("reads the first language from the output of `defaults read -g AppleLanguages`", () => {
-    expect(detectLanguage('(\n    "de-DE",\n    "en-DE"\n)\n')).toEqual({ lang: "de", locale: "de-DE" });
-    expect(detectLanguage('(\n    "en-GB"\n)\n')).toEqual({ lang: "en", locale: "en-GB" });
+    expect(detectLocale('(\n    "de-DE",\n    "en-DE"\n)\n')).toBe("de-DE");
+    expect(detectLocale('(\n    "en-GB"\n)\n')).toBe("en-GB");
   });
 
-  it("falls back to English for other languages and for unreadable output", () => {
-    expect(detectLanguage('(\n    "fr-FR"\n)\n')).toEqual({ lang: "en", locale: "fr-FR" });
-    expect(detectLanguage("")).toEqual({ lang: "en", locale: "en-US" });
+  it("falls back to US English for unreadable output", () => {
+    expect(detectLocale("")).toBe("en-US");
   });
 });

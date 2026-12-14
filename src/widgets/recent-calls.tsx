@@ -12,15 +12,16 @@ import {
 } from "@raycast/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { resolveColor } from "../lib/colors";
-import { AccessError, fetchRecentCalls, loadContactIndex, systemLanguage } from "../lib/data";
+import { AccessError, fetchRecentCalls, loadContactIndex, systemLocale } from "../lib/data";
 import { formatCallDate, formatDateTime } from "../lib/format";
-import { strings, type LanguageSetting, type Strings } from "../lib/strings";
+import { DEFAULT_LOCALE, STRINGS as text } from "../lib/strings";
 import { buildItems, type CallItem, type Direction } from "../lib/view-model";
 
 type Snapshot = {
   loadedAt: number;
   items: CallItem[];
-  language: LanguageSetting;
+  /** For date and time formats. */
+  locale: string;
 };
 
 type Failure = {
@@ -31,9 +32,8 @@ type Failure = {
 const FULL_DISK_ACCESS_URL = "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles";
 const PHONE_APP = "/System/Applications/Phone.app";
 const FACETIME_APP = "/System/Applications/FaceTime.app";
-const CACHE_KEY = "snapshot-v1";
+const CACHE_KEY = "snapshot-v2";
 const DEFAULT_INTERVAL_SECONDS = 60;
-const DEFAULT_LANGUAGE: LanguageSetting = { lang: "en", locale: "en-US" };
 
 const cache = new Cache();
 
@@ -61,7 +61,7 @@ function toFailure(error: unknown): Failure {
   return { kind: "unknown", message: error instanceof Error ? error.message : String(error) };
 }
 
-function failureText(failure: Failure, text: Strings): { title: string; subtitle: string } {
+function failureText(failure: Failure): { title: string; subtitle: string } {
   if (failure.kind === "permission") return { title: text.accessTitle, subtitle: text.accessSubtitle };
   if (failure.kind === "missing") return { title: text.missingTitle, subtitle: text.missingSubtitle };
   return { title: text.errorTitle, subtitle: failure.message };
@@ -122,8 +122,8 @@ export default function RecentCalls() {
     if (isRunning.current) return;
     isRunning.current = true;
     try {
-      const [language, calls, contacts] = await Promise.all([systemLanguage(), fetchRecentCalls(), loadContactIndex()]);
-      const next: Snapshot = { loadedAt: Date.now(), items: buildItems(calls, contacts, language.lang), language };
+      const [locale, calls, contacts] = await Promise.all([systemLocale(), fetchRecentCalls(), loadContactIndex()]);
+      const next: Snapshot = { loadedAt: Date.now(), items: buildItems(calls, contacts), locale };
       cache.set(CACHE_KEY, JSON.stringify(next));
       setSnapshot(next);
       setFailure(undefined);
@@ -142,13 +142,12 @@ export default function RecentCalls() {
     return () => clearInterval(timer);
   }, [load, intervalMs]);
 
-  const language = snapshot?.language ?? DEFAULT_LANGUAGE;
-  const text = strings(language.lang);
+  const locale = snapshot?.locale ?? DEFAULT_LOCALE;
   const items = failure ? [] : (snapshot?.items ?? []);
   const now = Date.now();
 
   let emptyState: { title: string; subtitle: string } | undefined;
-  if (failure) emptyState = failureText(failure, text);
+  if (failure) emptyState = failureText(failure);
   else if (!isLoading && items.length === 0) emptyState = { title: text.noCallsTitle, subtitle: text.noCallsSubtitle };
 
   return (
@@ -175,8 +174,8 @@ export default function RecentCalls() {
           icon={{ value: directionIcon(item.direction, colors), tooltip: item.tooltip }}
           accessories={[
             {
-              text: formatCallDate(item.date, now, language.locale, text.yesterday),
-              tooltip: formatDateTime(item.date, language.locale),
+              text: formatCallDate(item.date, now, locale, text.yesterday),
+              tooltip: formatDateTime(item.date, locale),
             },
           ]}
           actions={

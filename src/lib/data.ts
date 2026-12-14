@@ -7,7 +7,7 @@ import { executeSQL } from "@raycast/utils";
 import type { RecentCall } from "./grouping";
 import type { ContactIndex } from "./phone";
 import { CONTACTS_QUERY, addContacts, callsQuery, toRecentCalls, type CallRow, type ContactRow } from "./queries";
-import { detectLanguage, type LanguageSetting } from "./strings";
+import { DEFAULT_LOCALE, detectLocale } from "./strings";
 
 const execFileAsync = promisify(execFile);
 
@@ -82,12 +82,12 @@ export async function loadContactIndex(): Promise<ContactIndex> {
   return index;
 }
 
-/** The first preferred language of the user. The Node process of Raycast does not report it. */
-export async function systemLanguage(): Promise<LanguageSetting> {
+/** The first preferred language of the user, for date and time formats. The Node process of Raycast does not report it. */
+export async function systemLocale(): Promise<string> {
   try {
     const { stdout } = await execFileAsync("/usr/bin/defaults", ["read", "-g", "AppleLanguages"]);
-    return detectLanguage(stdout);
+    return detectLocale(stdout);
   } catch {
-    return detectLanguage("");
+    return DEFAULT_LOCALE;
   }
 }

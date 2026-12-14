@@ -23,19 +23,15 @@ const contacts: ContactIndex = new Map([["491701234567", { name: "Anna Muster", 
 
 describe("buildItems", () => {
   it("shows only the contact name as title and the number label as subtitle", () => {
-    const [item] = buildItems([call()], contacts, "de");
+    const [item] = buildItems([call()], contacts);
     expect(item.title).toBe("Anna Muster");
-    expect(item.subtitle).toBe("Mobil");
+    expect(item.subtitle).toBe("Mobile");
     expect(item.direction).toBe("missed");
   });
 
   it("adds the number of calls in a group to the subtitle", () => {
-    const [item] = buildItems(
-      [call(), call({ date: base - MINUTE }), call({ date: base - 2 * MINUTE })],
-      contacts,
-      "de",
-    );
-    expect(item.subtitle).toBe("Mobil · 3×");
+    const [item] = buildItems([call(), call({ date: base - MINUTE }), call({ date: base - 2 * MINUTE })], contacts);
+    expect(item.subtitle).toBe("Mobile · 3×");
     expect(item.date).toBe(base);
   });
 
@@ -46,27 +42,21 @@ describe("buildItems", () => {
         call({ address: "+4930222222", date: base - MINUTE }),
       ],
       new Map(),
-      "de",
     );
     expect(items.map((item) => item.title)).toEqual(["Praxis Kern", "+4930222222"]);
     expect(items[0].subtitle).toBe("");
   });
 
   it("describes direction, service and duration in the tooltip", () => {
-    const [item] = buildItems(
-      [call({ isOutgoing: true, isAnswered: true, duration: 252, callType: 8 })],
-      contacts,
-      "de",
-    );
+    const [item] = buildItems([call({ isOutgoing: true, isAnswered: true, duration: 252, callType: 8 })], contacts);
     expect(item.direction).toBe("outgoing");
-    expect(item.tooltip).toBe("Ausgehend · FaceTime-Audio · 4:12 · +491701234567");
+    expect(item.tooltip).toBe("Outgoing · FaceTime Audio · 4:12 · +491701234567");
   });
 
   it("builds a call URL with the international number of a national address", () => {
     const items = buildItems(
       [call({ address: "040156540" }), call({ address: "+38640156540", date: base - MINUTE, isOutgoing: true })],
       new Map(),
-      "de",
     );
     expect(items[0].url).toBe("tel://+38640156540");
   });
@@ -75,7 +65,7 @@ describe("buildItems", () => {
     const calls = Array.from({ length: 30 }, (_, i) =>
       call({ address: `+49170${1000000 + i}`, date: base - i * MINUTE }),
     );
-    const items = buildItems(calls, new Map(), "de");
+    const items = buildItems(calls, new Map());
     expect(items).toHaveLength(12);
     expect(new Set(items.map((item) => item.id)).size).toBe(12);
   });

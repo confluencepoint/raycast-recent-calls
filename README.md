@@ -1,119 +1,121 @@
 # Recent Calls
 
-Diese Raycast-Extension enthält das Widget „Recent Calls“. Das Widget zeigt die letzten Anrufe aus der Anrufliste von macOS in Root Search. Die Extension ist eine Portierung der LaunchBar-Action „Recent Calls“ von Christian Bender (@ptujec).
+A Raycast extension with one widget. The widget shows your recent phone and FaceTime calls from the macOS call history in Root Search. Press `↵` on a call to call back.
 
-## Voraussetzungen
+This extension is a port of the LaunchBar action "Recent Calls" by Christian Bender ([Ptujec/LaunchBar](https://github.com/Ptujec/LaunchBar)).
 
-- macOS mit einer Anrufliste (Telefon oder FaceTime)
-- Raycast 2.16 oder neuer
-- Node.js mit npm
-- Festplattenvollzugriff für Raycast
+## Requirements
 
-## Installation
+- macOS with a call history (Phone or FaceTime)
+- Raycast 2.16 or later
+- Full Disk Access for Raycast
 
-1. Öffnen Sie ein Terminal im Ordner `~/raycast/recent-calls`.
-2. Führen Sie `npm install` aus.
-3. Führen Sie `npm run dev` aus. Raycast importiert die Extension.
-4. Starten Sie in Raycast den Befehl „Manage Widgets“.
-5. Fügen Sie das Widget „Recent Calls“ hinzu.
-6. Beenden Sie `npm run dev` mit `⌃C`. Die Extension bleibt in Raycast installiert.
+## Setup
 
-## Festplattenvollzugriff erteilen
+macOS protects the call history and the address book. Without Full Disk Access, the widget shows "Call History Not Readable".
 
-macOS schützt die Anrufliste und das Adressbuch. Ohne Festplattenvollzugriff zeigt das Widget die Meldung „Anrufliste nicht lesbar“.
+1. Open System Settings → Privacy & Security → Full Disk Access.
+2. Turn on the switch for Raycast.
+3. Restart Raycast.
 
-1. Öffnen Sie Systemeinstellungen → Datenschutz & Sicherheit → Festplattenvollzugriff.
-2. Aktivieren Sie den Schalter für Raycast.
-3. Starten Sie Raycast neu.
+The widget has the action "Open System Settings" for step 1.
 
-Das Widget hat für Schritt 1 die Aktion „Systemeinstellungen öffnen“.
+Then run "Manage Widgets" in Raycast and add the widget "Recent Calls".
 
-## Anzeige
+## What the Widget Shows
 
-Jede Zeile zeigt eine Gruppe von Anrufen. Eine Gruppe enthält aufeinanderfolgende Anrufe mit derselben Nummer und derselben Richtung.
+Each row is a group of calls. A group contains consecutive calls with the same number and the same direction.
 
-| Element | Inhalt |
+| Element | Content |
 |---|---|
-| Icon | Pfeil nach rechts oben: ausgehend. Pfeil nach links unten: eingehend oder verpasst. Die Farbe zeigt die Art des Anrufs. |
-| Titel | Name des Kontakts. Ohne Kontakt: Name aus der Anrufliste oder die Nummer. |
-| Untertitel | Label der Nummer aus dem Adressbuch, zum Beispiel „Mobil“, „Privat“ oder „Arbeit“. Bei mehreren Anrufen folgt die Anzahl, zum Beispiel „3×“. |
-| Zeit | Heute: Uhrzeit. Gestern: „Gestern“. Dieses Jahr: Tag und Monat. Älter: Datum mit Jahr. |
-| Tooltip am Icon | Richtung, FaceTime-Art, Dauer und Nummer. |
+| Icon | Arrow up right: outgoing. Arrow down left: incoming or missed. The color shows the kind of call. |
+| Title | The name of the contact. Without a contact: the name from the call history, or the number. |
+| Subtitle | The label of the number from the address book, such as "Mobile", "Home" or "Work". For several calls, the count follows, such as "3×". |
+| Time | Today: the time. Yesterday: "Yesterday". This year: day and month. Older: the date with the year. |
+| Icon tooltip | Direction, FaceTime kind, duration and number. |
 
-Das Widget zeigt höchstens 12 Gruppen. Diese Grenze kommt von Raycast.
+The widget shows at most 12 groups. This limit comes from Raycast.
 
-## Aktionen
+## Actions
 
-| Aktion | Wirkung |
+| Action | Effect |
 |---|---|
-| Anrufen (`↵` auf einer Zeile) | Öffnet die Anruf-URL (`tel:`, `facetime:` oder `facetime-audio:`). macOS fragt nach einer Bestätigung. |
-| Nummer kopieren | Kopiert die Nummer in die Zwischenablage. |
-| Telefon öffnen | Öffnet die App „Telefon“. Ohne diese App öffnet die Aktion FaceTime. |
-| Aktualisieren | Liest die Anrufliste sofort neu. |
+| Call (`↵` on a row) | Opens the call URL (`tel:`, `facetime:` or `facetime-audio:`). macOS asks for confirmation. |
+| Copy Number | Copies the number to the clipboard. |
+| Open Phone | Opens the Phone app. Without this app, the action opens FaceTime. |
+| Refresh | Reads the call history immediately. |
 
-## Einstellungen
+## Settings
 
-Die Einstellungen stehen in „Manage Widgets“ unter „Configure Widget“.
+The settings are in "Manage Widgets" under "Configure Widget".
 
 ### Refresh Interval
 
-Mögliche Werte sind 10 Sekunden, 30 Sekunden, 1 Minute und 5 Minuten. Der Standard ist 1 Minute.
+The values are 10 seconds, 30 seconds, 1 minute and 5 minutes. The default is 1 minute.
 
-- Bei sichtbarem Widget liest ein Timer die Anrufliste im gewählten Abstand.
-- Bei verborgenem Raycast startet Raycast das Widget höchstens einmal je Minute. Diese Grenze steht im Feld `interval` in `package.json`.
+- While the widget is visible, a timer reads the call history at the selected interval.
+- While Raycast is hidden, Raycast starts the widget at most once per minute. This limit is the field `interval` in `package.json`.
 
-### Farben der Pfeile
+### Arrow Colors
 
-| Einstellung | Art des Anrufs | Standard |
+| Setting | Kind of call | Default |
 |---|---|---|
-| Outgoing Calls | ausgehend | Green |
-| Incoming Calls | eingehend und angenommen | Yellow |
-| Missed Calls | verpasst | Red |
+| Outgoing Calls | outgoing | Green |
+| Incoming Calls | incoming and answered | Yellow |
+| Missed Calls | missed | Red |
 
-Mögliche Farben sind Blue, Green, Magenta, Orange, Purple, Red, Yellow und Gray. Raycast passt diese Farben an das helle und das dunkle Design an.
+The colors are Blue, Green, Magenta, Orange, Purple, Red, Yellow and Gray. Raycast adapts these colors to the light and the dark appearance.
 
-Für eine eigene Farbe gilt dieser Ablauf:
+To use your own color:
 
-1. Wählen Sie in der Einstellung der Anrufart den Wert „Custom (Hex Value)“.
-2. Tragen Sie den Hex-Wert in das Feld „Hex Value“ derselben Anrufart ein, zum Beispiel `#FF9500`.
+1. Select "Custom (Hex Value)" in the setting of the kind of call.
+2. Enter the hex value in the field "Hex Value" of the same kind of call, such as `#FF9500`.
 
-Das Widget akzeptiert 3 oder 6 Hex-Ziffern, mit oder ohne `#`. Bei einem ungültigen Hex-Wert verwendet das Widget die Standardfarbe der Anrufart.
+The widget accepts 3 or 6 hex digits, with or without `#`. With an invalid hex value, the widget uses the default color of the kind of call.
 
-## Datenquellen
+## Data Sources
 
-| Daten | Datei |
+| Data | File |
 |---|---|
-| Anrufe | `~/Library/Application Support/CallHistoryDB/CallHistory.storedata` |
-| Kontakte | `~/Library/Application Support/AddressBook/Sources/*/AddressBook-v22.abcddb` und `~/Library/Application Support/AddressBook/AddressBook-v22.abcddb` |
+| Calls | `~/Library/Application Support/CallHistoryDB/CallHistory.storedata` |
+| Contacts | `~/Library/Application Support/AddressBook/Sources/*/AddressBook-v22.abcddb` and `~/Library/Application Support/AddressBook/AddressBook-v22.abcddb` |
 
-Das Widget liest beide Quellen nur. Das Widget sendet keine Daten an einen Server.
+The widget only reads both sources. The widget sends no data to a server.
 
-## Grenzen
+## Limits
 
-- Apple dokumentiert das Schema beider Datenbanken nicht. Ein Update von macOS kann das Schema ändern.
-- Das Widget hat kein Untermenü mit den einzelnen Anrufen einer Gruppe.
-- Das Widget bestätigt den Anruf nicht automatisch.
+- Apple does not document the schema of either database. A macOS update can change the schema.
+- The widget has no submenu with the single calls of a group.
+- The widget does not confirm the call automatically.
+- The match of national and international numbers assumes the trunk prefix "0".
 
-## Entwicklung
+## Development
 
-| Befehl | Zweck |
+```bash
+npm install
+npm run dev
+```
+
+| Command | Purpose |
 |---|---|
-| `npm test` | Führt die Tests der Logik aus. |
-| `npm run build` | Baut die Extension und prüft die Typen. |
-| `npm run lint` | Prüft Manifest, ESLint und Prettier. |
+| `npm test` | Runs the tests of the logic. |
+| `npm run build` | Builds the extension and checks the types. |
+| `npm run lint` | Checks the manifest, ESLint and Prettier. |
 
-| Datei | Aufgabe |
+| File | Purpose |
 |---|---|
-| `src/widgets/recent-calls.tsx` | Widget: Laden, Cache, Timer, Anzeige, Aktionen |
-| `src/lib/data.ts` | Zugriff auf die Datenbanken und auf die Systemsprache |
-| `src/lib/queries.ts` | SQL-Abfragen und Umwandlung der Zeilen |
-| `src/lib/grouping.ts` | Gruppierung der Anrufe |
-| `src/lib/phone.ts` | Normalisierung der Nummern, Zuordnung der Kontakte |
-| `src/lib/view-model.ts` | Aufbau der Zeilen für das Widget |
-| `src/lib/format.ts` | Datum, Dauer und Labels |
-| `src/lib/colors.ts` | Prüfung der Hex-Werte, Auswahl der Farbe |
-| `src/lib/strings.ts` | Texte in Deutsch und Englisch |
+| `src/widgets/recent-calls.tsx` | Widget: loading, cache, timer, display, actions |
+| `src/lib/data.ts` | Access to the databases and to the system locale |
+| `src/lib/queries.ts` | SQL queries and row conversion |
+| `src/lib/grouping.ts` | Grouping of the calls |
+| `src/lib/phone.ts` | Number normalization, contact matching |
+| `src/lib/view-model.ts` | Rows for the widget |
+| `src/lib/format.ts` | Date, duration and labels |
+| `src/lib/colors.ts` | Hex value check, color selection |
+| `src/lib/strings.ts` | Texts |
 
-## Lizenz
+The branch `german` contains a variant with German and English texts. The Raycast Store accepts US English only, so `main` has English texts only.
 
-Die Extension steht unter der MIT-Lizenz. Die Datei `LICENSE` enthält den Lizenztext. Die Vorlage ist die LaunchBar-Action „Recent Calls“ von Christian Bender (MIT-Lizenz, <https://github.com/Ptujec/LaunchBar>).
+## License
+
+MIT. See `LICENSE`. The LaunchBar action "Recent Calls" by Christian Bender is under the MIT license too.

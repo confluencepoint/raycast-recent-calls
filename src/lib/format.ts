@@ -1,18 +1,16 @@
-import type { Lang } from "./strings";
-
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-const LABELS: Record<string, Record<Lang, string>> = {
-  Mobile: { de: "Mobil", en: "Mobile" },
-  Home: { de: "Privat", en: "Home" },
-  Work: { de: "Arbeit", en: "Work" },
-  Main: { de: "Hauptnummer", en: "Main" },
-  School: { de: "Schule", en: "School" },
-  HomeFAX: { de: "Fax privat", en: "Home Fax" },
-  WorkFAX: { de: "Fax Arbeit", en: "Work Fax" },
-  OtherFAX: { de: "Anderes Fax", en: "Other Fax" },
-  Pager: { de: "Pager", en: "Pager" },
-  Other: { de: "Andere", en: "Other" },
+const LABELS: Record<string, string> = {
+  Mobile: "Mobile",
+  Home: "Home",
+  Work: "Work",
+  Main: "Main",
+  School: "School",
+  HomeFAX: "Home Fax",
+  WorkFAX: "Work Fax",
+  OtherFAX: "Other Fax",
+  Pager: "Pager",
+  Other: "Other",
 };
 
 export function formatDuration(seconds: number): string {
@@ -52,10 +50,10 @@ export function formatDateTime(date: number, locale: string): string {
  * Turns a label from the address book into readable text.
  * Built-in labels look like `_$!<Mobile>!$_`. Custom labels are plain text.
  */
-export function labelName(raw: string | null | undefined, lang: Lang): string | undefined {
+export function labelName(raw: string | null | undefined): string | undefined {
   const text = raw?.trim();
   if (!text) return undefined;
   const builtIn = text.match(/^_\$!<(.+)>!\$_$/)?.[1];
   if (!builtIn) return text;
-  return LABELS[builtIn]?.[lang] ?? builtIn;
+  return LABELS[builtIn] ?? builtIn;
 }
