@@ -79,6 +79,10 @@ Für eine eigene Farbe gilt dieser Ablauf:
 
 Das Widget akzeptiert 3 oder 6 Hex-Ziffern, mit oder ohne `#`. Bei einem ungültigen Hex-Wert verwendet das Widget die Standardfarbe der Anrufart.
 
+### Screenshot Mode
+
+Mit der Einstellung „Screenshot Mode“ zeigt das Widget Beispielnamen und Beispielnummern statt Ihrer Kontakte. Label, Anzahl, Richtung und Datum bleiben erhalten. Verwenden Sie diese Einstellung für Screenshots ohne private Daten. Die Beispielnummern liegen im Bereich +1 555 0100 bis +1 555 0199. Dieser Bereich ist für erfundene Nummern reserviert.
+
 ## Datenquellen
 
 | Daten | Datei |
@@ -112,6 +116,7 @@ Das Widget liest beide Quellen nur. Das Widget sendet keine Daten an einen Serve
 | `src/lib/view-model.ts` | Aufbau der Zeilen für das Widget |
 | `src/lib/format.ts` | Datum, Dauer und Labels |
 | `src/lib/colors.ts` | Prüfung der Hex-Werte, Auswahl der Farbe |
+| `src/lib/anonymize.ts` | Beispieldaten für den Screenshot Mode |
 | `src/lib/strings.ts` | Texte in Deutsch und Englisch |
 
 ## Lizenz

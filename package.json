@@ -207,6 +207,15 @@
           "type": "textfield",
           "required": false,
           "placeholder": "#FF3B30"
+        },
+        {
+          "name": "screenshotMode",
+          "title": "Screenshot Mode",
+          "label": "Replace names and numbers with sample data",
+          "description": "Shows sample names and numbers instead of your contacts. Use it to take screenshots without private data.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
         }
       ]
     }
