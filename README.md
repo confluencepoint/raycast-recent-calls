@@ -73,6 +73,10 @@ To use your own color:
 
 The widget accepts 3 or 6 hex digits, with or without `#`. With an invalid hex value, the widget uses the default color of the kind of call.
 
+### Screenshot Mode
+
+With "Screenshot Mode" on, the widget shows sample names and sample numbers instead of your contacts. Label, count, direction and date stay. Use it to take screenshots without private data. The sample numbers are in the range +1 555 0100 to +1 555 0199, which is reserved for fiction.
+
 ## Data Sources
 
 | Data | File |
@@ -112,6 +116,7 @@ npm run dev
 | `src/lib/view-model.ts` | Rows for the widget |
 | `src/lib/format.ts` | Date, duration and labels |
 | `src/lib/colors.ts` | Hex value check, color selection |
+| `src/lib/anonymize.ts` | Sample data for the screenshot mode |
 | `src/lib/strings.ts` | Texts |
 
 The branch `german` contains a variant with German and English texts. The Raycast Store accepts US English only, so `main` has English texts only.

@@ -11,6 +11,7 @@ import {
   open,
 } from "@raycast/api";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { anonymizeItems } from "../lib/anonymize";
 import { resolveColor } from "../lib/colors";
 import { AccessError, fetchRecentCalls, loadContactIndex, systemLocale } from "../lib/data";
 import { formatCallDate, formatDateTime } from "../lib/format";
@@ -143,7 +144,9 @@ export default function RecentCalls() {
   }, [load, intervalMs]);
 
   const locale = snapshot?.locale ?? DEFAULT_LOCALE;
-  const items = failure ? [] : (snapshot?.items ?? []);
+  const realItems = failure ? [] : (snapshot?.items ?? []);
+  const { screenshotMode } = getPreferenceValues<Preferences.Widgets.RecentCalls>();
+  const items = screenshotMode ? anonymizeItems(realItems) : realItems;
   const now = Date.now();
 
   let emptyState: { title: string; subtitle: string } | undefined;
