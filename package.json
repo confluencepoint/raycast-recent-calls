@@ -47,9 +47,27 @@
           ]
         },
         {
+          "name": "iconStyle",
+          "title": "Icon Style",
+          "description": "The icon in front of each call: a phone handset or a plain arrow.",
+          "type": "dropdown",
+          "required": false,
+          "default": "phone",
+          "data": [
+            {
+              "title": "Phone",
+              "value": "phone"
+            },
+            {
+              "title": "Arrow",
+              "value": "arrow"
+            }
+          ]
+        },
+        {
           "name": "outgoingColor",
           "title": "Outgoing Calls",
-          "description": "Color of the arrow for outgoing calls. Select Custom (Hex Value) to use the hex value below.",
+          "description": "Color of the icon for outgoing calls. Select Custom (Hex Value) to use the hex value below.",
           "type": "dropdown",
           "required": false,
           "default": "green",
@@ -103,7 +121,7 @@
         {
           "name": "incomingColor",
           "title": "Incoming Calls",
-          "description": "Color of the arrow for incoming calls that you answered. Select Custom (Hex Value) to use the hex value below.",
+          "description": "Color of the icon for incoming calls that you answered. Select Custom (Hex Value) to use the hex value below.",
           "type": "dropdown",
           "required": false,
           "default": "yellow",
@@ -157,7 +175,7 @@
         {
           "name": "missedColor",
           "title": "Missed Calls",
-          "description": "Color of the arrow for missed calls. Select Custom (Hex Value) to use the hex value below.",
+          "description": "Color of the icon for missed calls. Select Custom (Hex Value) to use the hex value below.",
           "type": "dropdown",
           "required": false,
           "default": "red",

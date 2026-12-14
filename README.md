@@ -34,7 +34,7 @@ Jede Zeile zeigt eine Gruppe von Anrufen. Eine Gruppe enthält aufeinanderfolgen
 
 | Element | Inhalt |
 |---|---|
-| Icon | Pfeil nach rechts oben: ausgehend. Pfeil nach links unten: eingehend oder verpasst. Die Farbe zeigt die Art des Anrufs. |
+| Icon | Telefonhörer mit Zeichen. Pfeil nach rechts oben: ausgehend. Pfeil nach links unten: eingehend. Kreuz: verpasst. Die Farbe zeigt die Art des Anrufs zusätzlich. |
 | Titel | Name des Kontakts. Ohne Kontakt: Name aus der Anrufliste oder die Nummer. |
 | Untertitel | Label der Nummer aus dem Adressbuch, zum Beispiel „Mobil“, „Privat“ oder „Arbeit“. Bei mehreren Anrufen folgt die Anzahl, zum Beispiel „3×“. |
 | Zeit | Heute: Uhrzeit. Gestern: „Gestern“. Dieses Jahr: Tag und Monat. Älter: Datum mit Jahr. |
@@ -62,7 +62,14 @@ Mögliche Werte sind 10 Sekunden, 30 Sekunden, 1 Minute und 5 Minuten. Der Stand
 - Bei sichtbarem Widget liest ein Timer die Anrufliste im gewählten Abstand.
 - Bei verborgenem Raycast startet Raycast das Widget höchstens einmal je Minute. Diese Grenze steht im Feld `interval` in `package.json`.
 
-### Farben der Pfeile
+### Icon Style
+
+| Wert | Icon |
+|---|---|
+| Phone (Standard) | Telefonhörer mit einem Pfeil für die Richtung oder mit einem Kreuz für einen verpassten Anruf |
+| Arrow | nur ein Pfeil |
+
+### Farben der Icons
 
 | Einstellung | Art des Anrufs | Standard |
 |---|---|---|
@@ -116,9 +123,12 @@ Das Widget liest beide Quellen nur. Das Widget sendet keine Daten an einen Serve
 | `src/lib/view-model.ts` | Aufbau der Zeilen für das Widget |
 | `src/lib/format.ts` | Datum, Dauer und Labels |
 | `src/lib/colors.ts` | Prüfung der Hex-Werte, Auswahl der Farbe |
+| `src/lib/icons.ts` | Icon-Datei für einen Anruf |
 | `src/lib/anonymize.ts` | Beispieldaten für den Screenshot Mode |
 | `src/lib/strings.ts` | Texte in Deutsch und Englisch |
 
 ## Lizenz
 
 Die Extension steht unter der MIT-Lizenz. Die Datei `LICENSE` enthält den Lizenztext. Die Vorlage ist die LaunchBar-Action „Recent Calls“ von Christian Bender (MIT-Lizenz, <https://github.com/Ptujec/LaunchBar>).
+
+Die Telefon-Icons stammen von Lucide (ISC-Lizenz, <https://lucide.dev>). Die Datei `LICENSE-lucide.txt` enthält den Lizenztext.
