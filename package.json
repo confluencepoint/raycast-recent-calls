@@ -1,0 +1,235 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "recent-calls",
+  "title": "Recent Calls",
+  "description": "Shows your recent phone and FaceTime calls as a widget in Root Search.",
+  "icon": "icon.png",
+  "author": "confluencepoint",
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Communication"
+  ],
+  "license": "MIT",
+  "commands": [],
+  "widgets": [
+    {
+      "name": "recent-calls",
+      "title": "Recent Calls",
+      "description": "Your latest incoming, outgoing and missed calls. Press Enter on a call to call back.",
+      "interval": "1m",
+      "preferences": [
+        {
+          "name": "refreshInterval",
+          "title": "Refresh Interval",
+          "description": "How often the widget reads the call history. In the background, Raycast refreshes at most once per minute.",
+          "type": "dropdown",
+          "required": false,
+          "default": "60",
+          "data": [
+            {
+              "title": "10 Seconds",
+              "value": "10"
+            },
+            {
+              "title": "30 Seconds",
+              "value": "30"
+            },
+            {
+              "title": "1 Minute",
+              "value": "60"
+            },
+            {
+              "title": "5 Minutes",
+              "value": "300"
+            }
+          ]
+        },
+        {
+          "name": "outgoingColor",
+          "title": "Outgoing Calls",
+          "description": "Color of the arrow for outgoing calls. Select Custom (Hex Value) to use the hex value below.",
+          "type": "dropdown",
+          "required": false,
+          "default": "green",
+          "data": [
+            {
+              "title": "Blue",
+              "value": "blue"
+            },
+            {
+              "title": "Green",
+              "value": "green"
+            },
+            {
+              "title": "Magenta",
+              "value": "magenta"
+            },
+            {
+              "title": "Orange",
+              "value": "orange"
+            },
+            {
+              "title": "Purple",
+              "value": "purple"
+            },
+            {
+              "title": "Red",
+              "value": "red"
+            },
+            {
+              "title": "Yellow",
+              "value": "yellow"
+            },
+            {
+              "title": "Gray",
+              "value": "gray"
+            },
+            {
+              "title": "Custom (Hex Value)",
+              "value": "custom"
+            }
+          ]
+        },
+        {
+          "name": "outgoingHex",
+          "title": "Outgoing Calls: Hex Value",
+          "description": "Hex color such as #34C759. The widget uses it when the color above is Custom (Hex Value).",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "#34C759"
+        },
+        {
+          "name": "incomingColor",
+          "title": "Incoming Calls",
+          "description": "Color of the arrow for incoming calls that you answered. Select Custom (Hex Value) to use the hex value below.",
+          "type": "dropdown",
+          "required": false,
+          "default": "yellow",
+          "data": [
+            {
+              "title": "Blue",
+              "value": "blue"
+            },
+            {
+              "title": "Green",
+              "value": "green"
+            },
+            {
+              "title": "Magenta",
+              "value": "magenta"
+            },
+            {
+              "title": "Orange",
+              "value": "orange"
+            },
+            {
+              "title": "Purple",
+              "value": "purple"
+            },
+            {
+              "title": "Red",
+              "value": "red"
+            },
+            {
+              "title": "Yellow",
+              "value": "yellow"
+            },
+            {
+              "title": "Gray",
+              "value": "gray"
+            },
+            {
+              "title": "Custom (Hex Value)",
+              "value": "custom"
+            }
+          ]
+        },
+        {
+          "name": "incomingHex",
+          "title": "Incoming Calls: Hex Value",
+          "description": "Hex color such as #FFCC00. The widget uses it when the color above is Custom (Hex Value).",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "#FFCC00"
+        },
+        {
+          "name": "missedColor",
+          "title": "Missed Calls",
+          "description": "Color of the arrow for missed calls. Select Custom (Hex Value) to use the hex value below.",
+          "type": "dropdown",
+          "required": false,
+          "default": "red",
+          "data": [
+            {
+              "title": "Blue",
+              "value": "blue"
+            },
+            {
+              "title": "Green",
+              "value": "green"
+            },
+            {
+              "title": "Magenta",
+              "value": "magenta"
+            },
+            {
+              "title": "Orange",
+              "value": "orange"
+            },
+            {
+              "title": "Purple",
+              "value": "purple"
+            },
+            {
+              "title": "Red",
+              "value": "red"
+            },
+            {
+              "title": "Yellow",
+              "value": "yellow"
+            },
+            {
+              "title": "Gray",
+              "value": "gray"
+            },
+            {
+              "title": "Custom (Hex Value)",
+              "value": "custom"
+            }
+          ]
+        },
+        {
+          "name": "missedHex",
+          "title": "Missed Calls: Hex Value",
+          "description": "Hex color such as #FF3B30. The widget uses it when the color above is Custom (Hex Value).",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "#FF3B30"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.16.2",
+    "@raycast/utils": "^2.3.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix",
+    "test": "vitest run",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
