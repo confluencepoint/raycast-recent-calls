@@ -28,7 +28,7 @@ Each row is a group of calls. A group contains consecutive calls with the same n
 
 | Element | Content |
 |---|---|
-| Icon | Arrow up right: outgoing. Arrow down left: incoming or missed. The color shows the kind of call. |
+| Icon | A phone handset with a mark. Arrow up right: outgoing. Arrow down left: incoming. Cross: missed. The color shows the kind of call too. |
 | Title | The name of the contact. Without a contact: the name from the call history, or the number. |
 | Subtitle | The label of the number from the address book, such as "Mobile", "Home" or "Work". For several calls, the count follows, such as "3×". |
 | Time | Today: the time. Yesterday: "Yesterday". This year: day and month. Older: the date with the year. |
@@ -56,7 +56,14 @@ The values are 10 seconds, 30 seconds, 1 minute and 5 minutes. The default is 1 
 - While the widget is visible, a timer reads the call history at the selected interval.
 - While Raycast is hidden, Raycast starts the widget at most once per minute. This limit is the field `interval` in `package.json`.
 
-### Arrow Colors
+### Icon Style
+
+| Value | Icon |
+|---|---|
+| Phone (default) | A phone handset with an arrow for the direction, or with a cross for a missed call |
+| Arrow | An arrow only |
+
+### Icon Colors
 
 | Setting | Kind of call | Default |
 |---|---|---|
@@ -116,6 +123,7 @@ npm run dev
 | `src/lib/view-model.ts` | Rows for the widget |
 | `src/lib/format.ts` | Date, duration and labels |
 | `src/lib/colors.ts` | Hex value check, color selection |
+| `src/lib/icons.ts` | Icon file for a call |
 | `src/lib/anonymize.ts` | Sample data for the screenshot mode |
 | `src/lib/strings.ts` | Texts |
 
@@ -124,3 +132,5 @@ The branch `german` contains a variant with German and English texts. The Raycas
 ## License
 
 MIT. See `LICENSE`. The LaunchBar action "Recent Calls" by Christian Bender is under the MIT license too.
+
+The phone icons are from [Lucide](https://lucide.dev) (ISC license). See `LICENSE-lucide.txt`.

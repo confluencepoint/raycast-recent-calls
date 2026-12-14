@@ -13,6 +13,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { anonymizeItems } from "../lib/anonymize";
 import { resolveColor } from "../lib/colors";
+import { iconFile } from "../lib/icons";
 import { AccessError, fetchRecentCalls, loadContactIndex, systemLocale } from "../lib/data";
 import { formatCallDate, formatDateTime } from "../lib/format";
 import { DEFAULT_LOCALE, STRINGS as text } from "../lib/strings";
@@ -90,9 +91,9 @@ function directionColors(): Record<Direction, Color.ColorLike> {
   };
 }
 
-function directionIcon(direction: Direction, colors: Record<Direction, Color.ColorLike>) {
+function directionIcon(direction: Direction, colors: Record<Direction, Color.ColorLike>, style: string | undefined) {
   return {
-    source: direction === "outgoing" ? "arrow-up-right.png" : "arrow-down-left.png",
+    source: iconFile(direction, style),
     tintColor: colors[direction],
   };
 }
@@ -113,6 +114,7 @@ async function openPhoneApp() {
 export default function RecentCalls() {
   const intervalMs = refreshIntervalMs();
   const colors = directionColors();
+  const { iconStyle } = getPreferenceValues<Preferences.Widgets.RecentCalls>();
   const [snapshot, setSnapshot] = useState<Snapshot | undefined>(readSnapshot);
   const [failure, setFailure] = useState<Failure>();
   // A background run ends with the first render that is not loading. Stale data must not end it.
@@ -174,7 +176,7 @@ export default function RecentCalls() {
           id={item.id}
           title={item.title}
           subtitle={item.subtitle || undefined}
-          icon={{ value: directionIcon(item.direction, colors), tooltip: item.tooltip }}
+          icon={{ value: directionIcon(item.direction, colors, iconStyle), tooltip: item.tooltip }}
           accessories={[
             {
               text: formatCallDate(item.date, now, locale, text.yesterday),
