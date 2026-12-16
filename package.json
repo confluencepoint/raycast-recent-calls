@@ -47,24 +47,6 @@
           ]
         },
         {
-          "name": "iconStyle",
-          "title": "Icon Style",
-          "description": "The icon in front of each call: a phone handset or a plain arrow.",
-          "type": "dropdown",
-          "required": false,
-          "default": "phone",
-          "data": [
-            {
-              "title": "Phone",
-              "value": "phone"
-            },
-            {
-              "title": "Arrow",
-              "value": "arrow"
-            }
-          ]
-        },
-        {
           "name": "outgoingColor",
           "title": "Outgoing Calls",
           "description": "Color of the icon for outgoing calls. Select Custom (Hex Value) to use the hex value below.",
