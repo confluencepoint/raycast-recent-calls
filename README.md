@@ -28,7 +28,7 @@ Each row is a group of calls. A group contains consecutive calls with the same n
 
 | Element | Content |
 |---|---|
-| Icon | An arrow on a rectangle. Arrow up right: outgoing. Arrow down left: incoming or missed. The color of the rectangle shows the kind of call. |
+| Icon | An arrow on a rectangle. Arrow up right: outgoing. Arrow down left: incoming or missed. The color shows the kind of call. |
 | Title | The name of the contact. Without a contact: the name from the call history, or the number. |
 | Subtitle | The label of the number from the address book, such as "Mobile", "Home" or "Work". For several calls, the count follows, such as "3×". |
 | Time | Today: the time. Yesterday: "Yesterday". This year: day and month. Older: the date with the year. |
@@ -55,6 +55,15 @@ The values are 10 seconds, 30 seconds, 1 minute and 5 minutes. The default is 1 
 
 - While the widget is visible, a timer reads the call history at the selected interval.
 - While Raycast is hidden, Raycast starts the widget at most once per minute. This limit is the field `interval` in `package.json`.
+
+### Colored Part
+
+This setting selects the part of the icon that has the color of the kind of call.
+
+| Value | Icon |
+|---|---|
+| Rectangle (default) | A colored rectangle with a cut-out arrow |
+| Arrow | A colored arrow on a translucent rectangle of the same color |
 
 ### Icon Colors
 
@@ -116,6 +125,7 @@ npm run dev
 | `src/lib/view-model.ts` | Rows for the widget |
 | `src/lib/format.ts` | Date, duration and labels |
 | `src/lib/colors.ts` | Hex value check, color selection |
+| `src/lib/icons.ts` | Icon file for a call |
 | `src/lib/anonymize.ts` | Sample data for the screenshot mode |
 | `src/lib/strings.ts` | Texts |
 

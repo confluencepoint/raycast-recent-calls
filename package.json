@@ -47,6 +47,24 @@
           ]
         },
         {
+          "name": "coloredPart",
+          "title": "Colored Part",
+          "description": "The part of the icon that has the color of the kind of call: the rectangle or the arrow.",
+          "type": "dropdown",
+          "required": false,
+          "default": "rectangle",
+          "data": [
+            {
+              "title": "Rectangle",
+              "value": "rectangle"
+            },
+            {
+              "title": "Arrow",
+              "value": "arrow"
+            }
+          ]
+        },
+        {
           "name": "outgoingColor",
           "title": "Outgoing Calls",
           "description": "Color of the icon for outgoing calls. Select Custom (Hex Value) to use the hex value below.",
