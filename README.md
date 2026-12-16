@@ -34,7 +34,7 @@ Jede Zeile zeigt eine Gruppe von Anrufen. Eine Gruppe enthält aufeinanderfolgen
 
 | Element | Inhalt |
 |---|---|
-| Icon | Pfeil auf einem Rechteck. Pfeil nach rechts oben: ausgehend. Pfeil nach links unten: eingehend oder verpasst. Die Farbe des Rechtecks zeigt die Art des Anrufs. |
+| Icon | Pfeil auf einem Rechteck. Pfeil nach rechts oben: ausgehend. Pfeil nach links unten: eingehend oder verpasst. Die Farbe zeigt die Art des Anrufs. |
 | Titel | Name des Kontakts. Ohne Kontakt: Name aus der Anrufliste oder die Nummer. |
 | Untertitel | Label der Nummer aus dem Adressbuch, zum Beispiel „Mobil“, „Privat“ oder „Arbeit“. Bei mehreren Anrufen folgt die Anzahl, zum Beispiel „3×“. |
 | Zeit | Heute: Uhrzeit. Gestern: „Gestern“. Dieses Jahr: Tag und Monat. Älter: Datum mit Jahr. |
@@ -61,6 +61,15 @@ Mögliche Werte sind 10 Sekunden, 30 Sekunden, 1 Minute und 5 Minuten. Der Stand
 
 - Bei sichtbarem Widget liest ein Timer die Anrufliste im gewählten Abstand.
 - Bei verborgenem Raycast startet Raycast das Widget höchstens einmal je Minute. Diese Grenze steht im Feld `interval` in `package.json`.
+
+### Colored Part
+
+Diese Einstellung legt fest, welcher Teil des Icons die Farbe der Anrufart hat.
+
+| Wert | Icon |
+|---|---|
+| Rectangle (Standard) | farbiges Rechteck mit ausgespartem Pfeil |
+| Arrow | farbiger Pfeil auf einem durchscheinenden Rechteck in derselben Farbe |
 
 ### Farben der Icons
 
@@ -116,6 +125,7 @@ Das Widget liest beide Quellen nur. Das Widget sendet keine Daten an einen Serve
 | `src/lib/view-model.ts` | Aufbau der Zeilen für das Widget |
 | `src/lib/format.ts` | Datum, Dauer und Labels |
 | `src/lib/colors.ts` | Prüfung der Hex-Werte, Auswahl der Farbe |
+| `src/lib/icons.ts` | Icon-Datei für einen Anruf |
 | `src/lib/anonymize.ts` | Beispieldaten für den Screenshot Mode |
 | `src/lib/strings.ts` | Texte in Deutsch und Englisch |
 
